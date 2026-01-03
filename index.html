@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MNR SKETCH | PRO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-green: #39ff14;
+            --neon-magenta: #ff00ff;
+            --neon-yellow: #ffff00;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(0, 243, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 10%, rgba(255, 0, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 10% 90%, rgba(57, 255, 20, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(255, 255, 0, 0.08) 0%, transparent 40%);
+        }
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+        .neon-text-blue { color: var(--neon-blue); text-shadow: 0 0 15px rgba(0, 243, 255, 0.8); }
+        .neon-text-green { color: var(--neon-green); text-shadow: 0 0 15px rgba(57, 255, 20, 0.8); }
+        .neon-text-magenta { color: var(--neon-magenta); text-shadow: 0 0 15px rgba(255, 0, 255, 0.8); }
+        .neon-text-yellow { color: var(--neon-yellow); text-shadow: 0 0 15px rgba(255, 255, 0, 0.8); }
+
+        .glass {
+            background: rgba(10, 10, 10, 0.75);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        /* Neon Glow Borders for Blocks */
+        .neon-glow-blue { border: 1px solid var(--neon-blue); box-shadow: 0 0 15px rgba(0, 243, 255, 0.3), inset 0 0 5px rgba(0, 243, 255, 0.2); }
+        .neon-glow-magenta { border: 1px solid var(--neon-magenta); box-shadow: 0 0 15px rgba(255, 0, 255, 0.3), inset 0 0 5px rgba(255, 0, 255, 0.2); }
+        .neon-glow-green { border: 1px solid var(--neon-green); box-shadow: 0 0 15px rgba(57, 255, 20, 0.3), inset 0 0 5px rgba(57, 255, 20, 0.2); }
+        .neon-glow-yellow { border: 1px solid var(--neon-yellow); box-shadow: 0 0 15px rgba(255, 255, 0, 0.3), inset 0 0 5px rgba(255, 255, 0, 0.2); }
+
+        .neon-glow-multi {
+            border: 1px solid transparent;
+            background: linear-gradient(#000, #000) padding-box,
+                        linear-gradient(to right, var(--neon-blue), var(--neon-magenta), var(--neon-green), var(--neon-yellow)) border-box;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.15);
+        }
+
+        /* Animated Logo Keyframes */
+        @keyframes draw {
+            0% { stroke-dashoffset: 1000; opacity: 0; }
+            50% { opacity: 1; }
+            100% { stroke-dashoffset: 0; }
+        }
+        
+        @keyframes rotate-continuous {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes rotate-reverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+
+        @keyframes logo-glow {
+            0%, 100% { filter: drop-shadow(0 0 5px var(--neon-blue)) brightness(1); }
+            50% { filter: drop-shadow(0 0 20px var(--neon-blue)) brightness(1.2); }
+        }
+        
+        .animate-draw {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: draw 3s ease-in-out forwards;
+        }
+        
+        .animate-rotate-slow {
+            animation: rotate-continuous 15s linear infinite;
+            transform-origin: center;
+        }
+        
+        .animate-rotate-reverse {
+            animation: rotate-reverse 10s linear infinite;
+            transform-origin: center;
+        }
+
+        .logo-glow { animation: logo-glow 3s infinite ease-in-out; }
+
+        /* Modern Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #1a1a1a; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--neon-blue); }
+
+        .hover-neon-multi:hover { 
+            box-shadow: 0 0 40px rgba(0, 243, 255, 0.2), 0 0 80px rgba(255, 0, 255, 0.1); 
+        }
+
+        .gradient-text-multi {
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-magenta), var(--neon-green), var(--neon-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+</body>
+</html>

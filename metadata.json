@@ -1,0 +1,7 @@
+{
+  "name": "MNR SKETCH Data Entry System",
+  "description": "A high-performance neon-themed data entry application for tracking sketches, designers, payments, and production units with secure password access.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
